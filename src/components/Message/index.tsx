@@ -1,9 +1,13 @@
 import ReactDom from 'react-dom/client'
 import './index.css';
-const Message = () => {
+
+interface Props {
+    children: React.ReactNode;
+}
+const Message:React.FC<Props> = ({children}) => {
     return (
         <div>
-            消息提示
+            {children}
         </div>
     )
 }
@@ -12,14 +16,15 @@ interface Item {
     messageContainer: HTMLElement;
 }
 const res: Item[] = [];
-window.onShow = () => {
+window.onShow = (desc: string) => {
     const messageContainer = document.createElement('div');
+    messageContainer.innerText = desc;
     messageContainer.className = 'message';
     messageContainer.style.top = `${res.length * 40}px`;
     document.body.appendChild(messageContainer);
     // 容器如何关联到根节点
     const root = ReactDom.createRoot(messageContainer);
-    root.render(<Message />);
+    root.render(<Message>{desc}</ Message>);
 
     res.push({
         root,
@@ -36,7 +41,7 @@ window.onShow = () => {
 // 声明扩容
 declare global {
     interface Window {
-        onShow: () => void;
+        onShow: (desc: string) => void;
     }
 }
 

@@ -1,10 +1,34 @@
-.card {
-  color: red;
+#root {
+  display: flex;
+}
+nav {
+  width: 8vw;
+  height: 100vh;
+  background-color: #333;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+
+  a {
+    width: 100%;
+    padding: 10px 0;
+    color: #acacac;
+    text-align: center;
+  }
+  a.active {
+    background-color: rgb(95, 92, 88);
+    color: #fff;
+  }
 }
 
-button {
-    margin: 0;
-    padding: 0;
-    border: 1px solid transparent;
-    outline: none;
+#root-main {
+  width: 92vw;
+  height: 100vh;
+  padding: 20px;
+  box-sizing: border-box;
+  overflow: auto;
+}
+
+hr {
+  margin: 20px 0;
 }
